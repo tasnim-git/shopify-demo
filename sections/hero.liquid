@@ -1,0 +1,23 @@
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">{{ section.settings.title }}</h1>
+    <p class="hero-sub">{{ section.settings.subtitle }}</p>
+
+    {% if section.settings.cta_label and section.settings.cta_url %}
+      <p>
+        <a class="btn primary" href="{{ section.settings.cta_url }}">{{ section.settings.cta_label }}</a>
+      </p>
+    {% endif %}
+  </div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Beautiful products, crafted with care" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Curated selection of essentials — quality you can feel." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop Bestsellers" },
+    { "type": "url", "id": "cta_url", "label": "CTA URL", "default": "/collections/all" }
+  ]
+}
+{% endschema %}

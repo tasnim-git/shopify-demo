@@ -1,0 +1,42 @@
+{% comment %}
+  This section is used in the collection template to render collection page
+  listing all products within a collection.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+{% endcomment %}
+
+<section class="collection-section container">
+  <h1 class="section-title">{{ collection.title }}</h1>
+
+  <div class="products">
+    {% paginate collection.products by 20 %}
+      {% for product in collection.products %}
+        <article class="card">
+          {% if product.featured_image %}
+            {% render 'image',
+              class: 'card__image',
+              image: product.featured_image,
+              url: product.url,
+              width: 800,
+              height: 600,
+              crop: 'center'
+            %}
+          {% endif %}
+
+          <h3>{{ product.title | escape }}</h3>
+          <p class="price">{{ product.price | money }}</p>
+          <a class="btn" href="{{ product.url }}">View Product</a>
+        </article>
+      {% endfor %}
+
+      {{ paginate | default_pagination }}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.collection",
+  "settings": []
+}
+{% endschema %}

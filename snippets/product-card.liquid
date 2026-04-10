@@ -1,0 +1,28 @@
+<article class="card">
+  <a href="{{ product.url }}" class="card-link">
+    {% if product.featured_image %}
+      {% render 'image',
+        class: 'card__image',
+        image: product.featured_image,
+        url: product.url,
+        width: 800,
+        height: 600,
+        crop: 'center'
+      %}
+    {% else %}
+      <img class="card__image" src="{{ 'placeholder.svg' | asset_url }}" alt="{{ product.title | escape }}">
+    {% endif %}
+
+    <div class="card__body">
+      <h3 class="card__title">{{ product.title | escape }}</h3>
+      <div class="card__meta">
+        <span class="price">{{ product.price | money }}</span>
+      </div>
+    </div>
+  </a>
+  <div class="card__actions">
+    {% assign first_variant = product.variants.first %}
+    <button class="btn add-to-cart" data-variant-id="{{ first_variant.id }}" data-product-id="{{ product.id }}">Add to Cart</button>
+    <button class="btn ghost quick-view" data-product-handle="{{ product.handle }}">Quick view</button>
+  </div>
+</article>

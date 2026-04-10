@@ -1,0 +1,38 @@
+<section class="featured-products container">
+  <h2 class="section-title">{{ section.settings.title }}</h2>
+
+  {% comment %} fallback to `all` if no collection chosen in theme editor {% endcomment %}
+  {% if section.settings.collection == blank %}
+    {% assign chosen = collections['all'] %}
+  {% else %}
+    {% assign chosen = collections[section.settings.collection] %}
+  {% endif %}
+
+  {% assign prod_count = chosen.products_count | default: 0 | plus: 0 %}
+  {% if chosen and prod_count > 0 %}
+    <div class="products">
+      {% for product in chosen.products limit: section.settings.product_count %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+    {% if section.settings.show_view_all and chosen.url %}
+      <p style="text-align:center;margin-top:18px"><a class="btn" href="{{ chosen.url }}">View all</a></p>
+    {% endif %}
+  {% else %}
+    <p>{{ 'No products found in the selected collection.' }}</p>
+  {% endif %}
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Featured Products" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "product_count", "label": "Products to show", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show \"View all\" link", "default": true }
+  ],
+  "presets": [
+    { "name": "Featured products", "category": "Collection" }
+  ]
+}
+{% endschema %}
